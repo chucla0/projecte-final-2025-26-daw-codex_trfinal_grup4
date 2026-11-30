@@ -103,6 +103,19 @@ if (people.length >= 2) {
   for (const s of [sa, sb, anon, fake]) s.close();
 }
 
+// Public demo: one click signs in to the shared account, whose password is locked
+const demo = await call("/api/demo-login", { method: "POST" });
+const demoToken = demo.json?.data?.token;
+if (process.env.DEMO_LOGIN_ENABLED === "true") {
+  check("demo login", demo.status === 200 && demoToken && demo.json.data.user.email === "nuria.ferrer@jaumebalmes.net", demo.text);
+  const me = await call("/api/me", { token: demoToken });
+  check("demo account /api/me", me.status === 200, me.text);
+  const pw = await call("/api/password/update", { token: demoToken, method: "PUT", body: { current_password: process.env.DEMO_PASSWORD, password: "changed-pass-1", password_confirmation: "changed-pass-1" } });
+  check("demo password locked", pw.status === 403, `${pw.status} ${pw.text}`);
+} else {
+  check("demo login off", demo.status === 404, `${demo.status} ${demo.text}`);
+}
+
 for (const path of ["/storage/justificantes/x.pdf", "/storage/center_requests/x.pdf", "/.env"]) {
   const r = await call(path);
   check(`blocked ${path}`, r.status === 404, `${r.status}`);

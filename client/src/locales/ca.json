@@ -452,5 +452,22 @@
     "privacy_content": "A Codex ens prenem molt seriosament la teva privacitat. Recopilem informació bàsica per al funcionament del servei, com el teu nom, correu electrònic i centre educatiu. No venem les teves dades a tercers. Pots sol·licitar l'eliminació del teu compte en qualsevol moment posant-te en contacte amb nosaltres.",
     "cookies_content": "Utilitzem galetes essencials per al funcionament de la plataforma, com mantenir la teva sessió activa i desar les teves preferències de tema (clar/fosc). No utilitzem galetes de seguiment publicitari de tercers.",
     "back_to_settings": "< TORNAR A CONFIGURACIÓ"
+  },
+  "demo": {
+    "pill": "Demo · info",
+    "tag": "Demo de portafolis",
+    "title": "Estàs veient una demo",
+    "intro": "Codex és el projecte final de DAW d'un equip de quatre. Aquesta còpia serveix per ensenyar-lo: no és un producte real.",
+    "access_title": "Entra amb un clic",
+    "access_text": "El registre està tancat. Prem «Entrar a la demo» i faràs servir un compte d'exemple compartit.",
+    "data_title": "Dades d'exemple",
+    "data_text": "Les persones, els centres i les publicacions són inventats. El que publiquis ho veuran altres visitants i s'esborrarà quan el servidor es reiniciï. No escriguis dades reals.",
+    "server_title": "Servidor gratuït",
+    "server_text": "Si ningú l'ha fet servir fa una estona, el servidor pot trigar fins a un minut a despertar-se.",
+    "ok": "Entesos",
+    "enter": "Entrar a la demo",
+    "enter_hint": "Sense registre: entres amb un compte d'exemple compartit.",
+    "or_login": "o inicia sessió",
+    "login_error": "La demo encara s'està preparant. Torna-ho a provar d'aquí a un minut."
   }
 }

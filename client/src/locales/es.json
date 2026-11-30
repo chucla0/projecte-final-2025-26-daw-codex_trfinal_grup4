@@ -449,5 +449,22 @@
     "privacy_content": "En Codex nos tomamos muy en serio tu privacidad. Recopilamos información básica para el funcionamiento del servicio, como tu nombre, correo electrónico y centro educativo. No vendemos tus datos a terceros. Puedes solicitar la eliminación de tu cuenta en cualquier momento poniéndote en contacto con nosotros.",
     "cookies_content": "Utilizamos cookies esenciales para el funcionamiento de la plataforma, como mantener tu sesión activa y guardar tus preferencias de tema (claro/oscuro). No utilizamos cookies de rastreo publicitario de terceros.",
     "back_to_settings": "< VOLVER A CONFIGURACIÓN"
+  },
+  "demo": {
+    "pill": "Demo · info",
+    "tag": "Demo de portafolio",
+    "title": "Estás viendo una demo",
+    "intro": "Codex es el proyecto final de DAW de un equipo de cuatro. Esta copia sirve para enseñarlo: no es un producto real.",
+    "access_title": "Entra con un clic",
+    "access_text": "El registro está cerrado. Pulsa «Entrar a la demo» y usarás una cuenta de ejemplo compartida.",
+    "data_title": "Datos de ejemplo",
+    "data_text": "Las personas, los centros y las publicaciones son inventados. Lo que publiques lo verán otros visitantes y se borrará cuando el servidor se reinicie. No escribas datos reales.",
+    "server_title": "Servidor gratuito",
+    "server_text": "Si nadie la ha usado en un rato, el servidor puede tardar hasta un minuto en despertar.",
+    "ok": "Entendido",
+    "enter": "Entrar a la demo",
+    "enter_hint": "Sin registro: entras con una cuenta de ejemplo compartida.",
+    "or_login": "o inicia sesión",
+    "login_error": "La demo aún se está preparando. Prueba de nuevo en un minuto."
   }
 }

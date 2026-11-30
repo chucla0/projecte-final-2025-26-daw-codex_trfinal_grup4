@@ -3,6 +3,7 @@ import AppRouter from "@/router";
 import { AuthProvider } from "@/context/AuthContext";
 import { SocketProvider } from "@/context/SocketContext";
 import { ThemeProvider } from "@/context/ThemeContext";
+import DemoNotice, { IS_DEMO } from "@/components/ui/DemoNotice";
 
 function App() {
   return (
@@ -10,6 +11,7 @@ function App() {
       <AuthProvider>
         <SocketProvider>
           <AppRouter />
+          {IS_DEMO && <DemoNotice />}
         </SocketProvider>
       </AuthProvider>
     </ThemeProvider>
