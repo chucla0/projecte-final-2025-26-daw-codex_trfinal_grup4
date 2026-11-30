@@ -4,7 +4,7 @@
 
 .app-layout {
   display: grid;
-  grid-template-columns: var(--sidebar-width) 1fr var(--widget-width);
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--widget-width);
   min-height: 100vh;
   position: relative;
   overflow-x: clip;
@@ -39,7 +39,7 @@
 }
 
 .app-layout--admin {
-  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
 }
 
 /* ── Mobile Header (hidden on desktop) ────────────────────── */
@@ -68,23 +68,23 @@
 /* ── Responsive ───────────────────────────────────────────── */
 @media (max-width: 1280px) {
   .app-layout {
-    grid-template-columns: var(--sidebar-collapsed) 1fr var(--widget-width);
+    grid-template-columns: var(--sidebar-collapsed) minmax(0, 1fr) var(--widget-width);
   }
 
   .app-layout--admin {
-    grid-template-columns: var(--sidebar-collapsed) 1fr;
+    grid-template-columns: var(--sidebar-collapsed) minmax(0, 1fr);
   }
 }
 
 @media (max-width: 1024px) {
   .app-layout {
-    grid-template-columns: var(--sidebar-collapsed) 1fr;
+    grid-template-columns: var(--sidebar-collapsed) minmax(0, 1fr);
   }
 }
 
 @media (max-width: 768px) {
   .app-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: var(--mobile-header-height) 1fr;
   }
 
