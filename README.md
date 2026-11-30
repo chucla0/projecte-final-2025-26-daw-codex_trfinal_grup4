@@ -4,7 +4,7 @@
 >
 > **Què vaig fer jo:** la major part de l'API en Laravel (publicacions, accés amb Google, cerca, centres i notificacions) i el desplegament amb Docker i GitHub Actions. També vaig treballar en la interfície.
 >
-> La versió en línia d'aquest fork està en preparació.
+> **Demo en línia:** https://codex-nine-drab.vercel.app. S'hi entra amb un clic en un compte d'exemple, sense registre. Les dades es reinicien cada cop que el servidor arrenca, i la primera càrrega pot trigar fins a un minut.
 
 ![Mur de Codex amb dades d'exemple](https://izandelacruz.dev.ar/shots/codex.webp)
 
