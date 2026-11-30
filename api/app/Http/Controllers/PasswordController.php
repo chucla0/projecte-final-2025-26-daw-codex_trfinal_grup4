@@ -26,6 +26,10 @@ class PasswordController extends Controller
      */
     public function set(Request $request): JsonResponse
     {
+        if ($this->isSharedDemo($request->user())) {
+            return $this->error('The password of the demo account cannot be changed.', 403);
+        }
+
         $request->validate([
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
@@ -54,6 +58,10 @@ class PasswordController extends Controller
      */
     public function update(Request $request): JsonResponse
     {
+        if ($this->isSharedDemo($request->user())) {
+            return $this->error('The password of the demo account cannot be changed.', 403);
+        }
+
         $request->validate([
             'current_password' => ['required', 'string'],
             'password'         => ['required', 'string', 'min:8', 'confirmed'],
@@ -171,5 +179,10 @@ class PasswordController extends Controller
         $user->tokens()->delete();
 
         return $this->success(null, 'Password reset successfully. Please log in with your new password.');
+    }
+
+    private function isSharedDemo($user): bool
+    {
+        return config('codex.demo_login') && $user->email === config('codex.demo_account');
     }
 }

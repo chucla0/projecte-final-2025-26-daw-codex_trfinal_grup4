@@ -852,3 +852,8 @@ body:has(.landing--light) {
     padding: 24px 16px;
   }
 }
+
+/* Public demo entry */
+.auth-card__demo { display: grid; gap: 10px; margin-bottom: 4px; }
+.auth-card__demo-btn { width: 100%; }
+.auth-card__demo-hint { margin: 0; font-size: var(--text-xs); line-height: 1.5; text-align: center; opacity: 0.7; }

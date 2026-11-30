@@ -8,6 +8,7 @@ import TeacherVerificationModal from "@/components/auth/TeacherVerificationModal
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import SymbolSea from "@/components/ui/SymbolSea";
 import GlitchText from "@/components/ui/GlitchText";
+import { IS_DEMO } from "@/components/ui/DemoNotice";
 import { useTheme } from "@/context/ThemeContext";
 import { Helmet } from "react-helmet-async";
 import "./Landing.css";
@@ -59,7 +60,7 @@ const MoonIcon = () => (
 // ── Main Landing Component ────────────────────────────────────
 export default function Landing() {
   const { t } = useTranslation();
-  const { login, register, registerWithCenterRequest, checkDomain, authMessage, clearAuthMessage } =
+  const { login, loginDemo, register, registerWithCenterRequest, checkDomain, authMessage, clearAuthMessage } =
     useAuth();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -236,6 +237,22 @@ export default function Landing() {
     setPendingRegistrationData(null);
   };
 
+  // Public demo: registration is closed, visitors enter the shared demo account
+  const [demoLoading, setDemoLoading] = useState(false);
+  const handleDemoLogin = async () => {
+    setError("");
+    setSuccessMsg("");
+    setDemoLoading(true);
+    const result = await loginDemo();
+    setDemoLoading(false);
+    if (result.success) {
+      setSuccessMsg(t("auth.login_success"));
+      setTimeout(() => navigate("/"), 500);
+    } else {
+      setError(result.message || t("demo.login_error"));
+    }
+  };
+
   const toggleMode = () => {
     setIsLogin(!isLogin);
     setError("");
@@ -320,6 +337,18 @@ export default function Landing() {
 
             {/* Error */}
             {error && <div className="auth-card__message auth-card__message--error">{error}</div>}
+
+            {IS_DEMO && (
+              <div className="auth-card__demo">
+                <button type="button" className="auth-card__submit auth-card__demo-btn" onClick={handleDemoLogin} disabled={demoLoading}>
+                  {demoLoading ? <div className="auth-card__spinner" /> : t("demo.enter")}
+                </button>
+                <p className="auth-card__demo-hint">{t("demo.enter_hint")}</p>
+                <div className="auth-card__divider">
+                  <GlitchText>{t("demo.or_login")}</GlitchText>
+                </div>
+              </div>
+            )}
 
             <form className="auth-card__form" onSubmit={handleSubmit}>
               {!isLogin && (
@@ -493,7 +522,8 @@ export default function Landing() {
               </button>
             </form>
 
-            {/* Google OAuth */}
+            {/* Google OAuth and sign-up are closed on the public demo */}
+            {!IS_DEMO && (<>
             <div className="auth-card__divider">
               <GlitchText>{t("landing.or_continue_with")}</GlitchText>
             </div>
@@ -531,6 +561,7 @@ export default function Landing() {
                 <GlitchText>{isLogin ? t("landing.register_here") : t("landing.login")}</GlitchText>
               </button>
             </p>
+            </>)}
 
           </div>
         </div>

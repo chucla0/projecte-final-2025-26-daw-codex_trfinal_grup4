@@ -47,6 +47,7 @@ jobs:
             -e REDIS_PREFIX=tfg-database- -e BROADCAST_CONNECTION=redis -e CACHE_STORE=redis \
             -e SESSION_DRIVER=array -e QUEUE_CONNECTION=sync -e MAIL_MAILER=array \
             -e AI_MODERATION_ENABLED=false -e REGISTRATION_ENABLED=false -e SEED_DEMO=true \
+            -e DEMO_LOGIN_ENABLED=true \
             -e DEMO_PASSWORD="$DEMO_PASSWORD" -e ADMIN_PASSWORD="$ADMIN_PASSWORD" codex-backend
           for i in $(seq 1 60); do
             curl -fsS http://localhost:10000/api/health && exit 0
@@ -57,7 +58,7 @@ jobs:
       - name: Smoke test
         run: |
           npm ci --prefix socket
-          BASE=http://localhost:10000 node deploy/render/smoke.mjs
+          DEMO_LOGIN_ENABLED=true BASE=http://localhost:10000 node deploy/render/smoke.mjs
 
       - name: Restart keeps data and does not reseed
         run: |
@@ -65,6 +66,14 @@ jobs:
           for i in $(seq 1 60); do curl -fsS http://localhost:10000/api/health && break; sleep 3; done
           docker logs codex 2>&1 | grep -q "Users already exist"
           docker stats --no-stream codex
+
+      - name: A demo reset brings back only the seeded data
+        run: |
+          docker exec codex php artisan tinker --execute="DB::table('posts')->insert(['user_id' => App\Models\User::query()->value('id'), 'content' => 'Visitor post', 'type' => 'news', 'created_at' => now(), 'updated_at' => now()]);"
+          docker exec codex php artisan tinker --execute="echo App\Models\Post::where('content', 'Visitor post')->count();" | tail -1 | grep -qx 1
+          docker exec codex php artisan codex:reset-demo
+          docker exec codex php artisan tinker --execute="echo App\Models\Post::where('content', 'Visitor post')->count();" | tail -1 | grep -qx 0
+          curl -fsS -X POST -H "Accept: application/json" http://localhost:10000/api/demo-login | grep -q token
 
       - name: Logs
         if: failure()

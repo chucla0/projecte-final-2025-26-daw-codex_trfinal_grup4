@@ -54,9 +54,10 @@ export const AuthProvider = ({ children }) => {
     checkAuth();
   }, []);
 
-  const login = async (email, password) => {
+  // On the public demo, "/demo-login" signs in to the shared demo account
+  const login = async (email, password, path = "/login") => {
     try {
-      const response = await api.post("/login", { email, password });
+      const response = await api.post(path, path === "/login" ? { email, password } : {});
 
       // The API returns: { success, message, data: { user, token, ... } }
       const data = response.data || response;
@@ -330,6 +331,7 @@ export const AuthProvider = ({ children }) => {
     emailVerified,
     centerCheck,
     login,
+    loginDemo: () => login(null, null, "/demo-login"),
     register,
     registerWithCenterRequest,
     checkDomain,

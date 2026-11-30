@@ -104,6 +104,30 @@ class AuthController extends Controller
             ], 403);
         }
 
+        return $this->loggedIn($user);
+    }
+
+    /**
+     * POST /api/demo-login
+     * Public demo only: signs in to the shared demo account without a password.
+     */
+    public function demoLogin(): JsonResponse
+    {
+        if (!config('codex.demo_login')) {
+            return $this->error('Not found', 404);
+        }
+
+        $user = User::where('email', config('codex.demo_account'))->first();
+
+        if (!$user || $user->is_blocked) {
+            return $this->error('The demo is not ready yet. Try again in a minute.', 503);
+        }
+
+        return $this->loggedIn($user);
+    }
+
+    private function loggedIn(User $user): JsonResponse
+    {
         $token = $user->createToken('auth_token')->plainTextToken;
 
         return $this->success([

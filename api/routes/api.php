@@ -38,6 +38,7 @@ Route::get('/health', function () {
 /* ------------------------------------------------------------------ */
 Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:10,1');
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
+Route::post('/demo-login', [AuthController::class, 'demoLogin'])->middleware('throttle:20,1');
 Route::post('/check-domain', [AuthController::class, 'checkDomain']);
 
 // Google OAuth

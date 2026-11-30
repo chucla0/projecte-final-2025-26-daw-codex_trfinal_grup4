@@ -30,5 +30,7 @@ services:
       - { key: AI_MODERATION_ENABLED, value: "false" }
       - { key: REGISTRATION_ENABLED, value: "false" }
       - { key: SEED_DEMO, value: "true" }
+      - { key: DEMO_RESET_ON_BOOT, value: "true" }
+      - { key: DEMO_LOGIN_ENABLED, value: "true" }
       - { key: DEMO_PASSWORD, generateValue: true }
       - { key: ADMIN_PASSWORD, generateValue: true }
